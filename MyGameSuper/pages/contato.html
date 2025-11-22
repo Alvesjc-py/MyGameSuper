@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato - MyGameSuper</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="../index.html">MyGameSuper</a>
+    <button class="nav-toggle" aria-label="Abrir menu">☰</button>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="./introducao.html">Introdução</a></li>
+        <li><a href="./tierlist.html">Tier List</a></li>
+        <li><a href="./criador.html">Criador</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container">
+    <h1 class="section-title center">Contato</h1>
+    <p class="muted center">Para mais informações ou dúvidas, envie sua mensagem pelo formulário abaixo.</p>
+    <div class="contact-wrapper">
+    <form id="formContato" novalidate>
+      <label>Nome
+        <input type="text" name="nome" maxlength="120" required placeholder="Seu nome" />
+      </label>
+      <label>Email
+        <input type="email" name="email" maxlength="160" required placeholder="email@exemplo.com" />
+      </label>
+      <label>Telefone
+        <input type="tel" name="telefone" maxlength="30" placeholder="(DDD) 99999-9999" />
+      </label>
+      <label>Mensagem
+        <textarea name="mensagem" rows="5" maxlength="1000" required placeholder="Escreva sua mensagem"></textarea>
+      </label>
+      <button type="submit">Enviar</button>
+  </form>
+  </div>
+  </main>
+  <footer class="footer">MyGameSuper © 2025</footer>
+  <script type="module" src="../assets/js/app.js"></script>
+  <script type="module" src="../assets/js/contato.js"></script>
+</body>
+</html>

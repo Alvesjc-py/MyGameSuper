@@ -1,0 +1,138 @@
+/* =============================
+   MyGameSuper - Estilos Base
+   Tema escuro + layout simples e responsivo
+   ============================= */
+:root {
+  --bg-color: #12141a;
+  --bg-alt: #1d2028;
+  --bg-alt2: #242a33;
+  --text-color: #dbe1ef;
+  --accent: #6d5dfc;
+  --accent-alt: #ffb347;
+  --danger: #ff4d4d;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 18px;
+  --font-stack: 'Segoe UI', Roboto, Arial, sans-serif;
+  --transition: .25s ease;
+  --shadow: 0 4px 12px rgba(0,0,0,.4);
+}
+
+/* Reset mínimo e acessibilidade */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-stack);
+  background: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.45;
+  min-height: 100vh; /* permite empurrar footer para base */
+  display:flex;
+  flex-direction:column;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+img { max-width: 100%; display: block; }
+
+/* Layout principal */
+.header {
+  background: var(--bg-alt);
+  padding: 1.1rem 1.75rem; /* maior para destaque */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #2d323c;
+  font-size: 1rem;
+}
+.brand { font-weight: 700; letter-spacing: .6px; font-size: 1.05rem; }
+.nav-toggle { display: none; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .75rem; }
+nav a { padding: .65rem 1rem; border-radius: var(--radius-sm); font-size: .95rem; }
+nav a:hover { background: var(--bg-alt2); }
+
+/* Mobile first: colapsar menu */
+@media (max-width: 720px) {
+  .nav-toggle { display: inline-flex; cursor: pointer; }
+  nav ul { flex-direction: column; background: var(--bg-alt); position: absolute; left: 0; right: 0; top: 60px; padding: 1rem; display: none; border-bottom: 1px solid #2d323c; }
+  nav ul.open { display: flex; }
+}
+
+.container { width: min(1100px, 90%); margin: 1.5rem auto 3rem; }
+main.container { flex:1; }
+
+/* Títulos */
+h1,h2,h3 { font-weight: 600; line-height: 1.2; }
+.section-title { margin-bottom: 1rem; }
+
+/* Cards Tier List */
+.grid { display: grid; gap: 1rem; }
+.grid.tierlist { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card {
+  background: linear-gradient(140deg, var(--bg-alt) 0%, var(--bg-alt2) 100%);
+  padding: .9rem .85rem 1.1rem;
+  border-radius: var(--radius-md);
+  position: relative;
+  display: flex; flex-direction: column;
+  gap: .5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid #2d323c;
+  transition: var(--transition);
+}
+.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.card img { border-radius: var(--radius-sm); aspect-ratio: 16/9; object-fit: cover; background:#000; }
+.card h3 { margin: .25rem 0 .35rem; font-size: 1rem; }
+.card p { font-size: .8rem; opacity: .85; }
+
+/* Formulário contato */
+form { display: grid; gap: .85rem; max-width: 600px; }
+label { display: flex; flex-direction: column; gap: .35rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; }
+input, textarea {
+  background: var(--bg-alt2);
+  border: 1px solid #343c47;
+  padding: .75rem .85rem;
+  font: inherit;
+  color: var(--text-color);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+input:focus, textarea:focus { outline: 2px solid var(--accent); }
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: .85rem 1.25rem;
+  font: inherit;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: .5px;
+  transition: var(--transition);
+}
+button:hover { background: var(--accent-alt); }
+button:disabled { filter: grayscale(.6); opacity: .6; cursor: not-allowed; }
+
+/* Mensagens / Toast */
+.toast-wrapper { position: fixed; right: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: .75rem; z-index: 999; }
+.toast {
+  background: var(--bg-alt2);
+  padding: .75rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: .85rem;
+  box-shadow: var(--shadow);
+  animation: fadeIn .4s ease;
+}
+.toast.error { border-color: var(--danger); }
+@keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+
+/* Utilitários */
+.flex { display: flex; }
+.center { text-align: center; }
+.muted { opacity: .6; }
+
+.footer { text-align: center; padding: 2rem 0 3rem; font-size: .75rem; opacity: .55; margin-top:auto; }
+
+/* Centralizar melhor formulário de contato */
+.contact-wrapper { display:flex; justify-content:center; }
+.contact-wrapper form { width:100%; }

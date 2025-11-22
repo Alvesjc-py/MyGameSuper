@@ -1,0 +1,12 @@
+Bem-vindo ao MyGameSuper!
+
+Aqui você encontra uma seleção de jogos clássicos do Super Nintendo organizada em uma Tier List simples para consulta rápida. A ideia é reviver a nostalgia e apresentar títulos que marcaram época, com uma descrição curta de cada um.
+
+O que você pode fazer neste site:
+
+- Explorar a Tier List com alguns dos games mais lembrados.
+- Ler breves descrições para relembrar cada título.
+- Ao clicar no titulo sera redirecionado para a wikipedia com todas as informações do jogos.
+- Enviar uma mensagem ou sugestão de jogos através da página de contato.
+
+Se quiser sugerir novos clássicos para entrar na lista ou tirar dúvidas, use o formulário de contato. Aproveite e divirta-se relembrando esses jogos lendários!
